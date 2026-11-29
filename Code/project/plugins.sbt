@@ -7,6 +7,6 @@ addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0")
 addSbtPlugin("org.scala-js"       % "sbt-jsdependencies"       % "1.0.2")
 addSbtPlugin("org.scala-js"       % "sbt-scalajs"              % "1.23.0")
 addSbtPlugin("com.github.sbt" % "sbt-jmh"                  % "0.4.9")
-addSbtPlugin("se.marcuslonnberg"  % "sbt-docker"               % "1.8.3")
+addSbtPlugin("se.marcuslonnberg"  % "sbt-docker"               % "1.11.0")
 
 libraryDependencies += "org.scala-js" %% "scalajs-env-jsdom-nodejs" % "1.1.1"
