@@ -1,6 +1,6 @@
 package shipreq.webapp.base.config
 
-import java.time.Year
+import java.time.{Year, ZoneOffset}
 import shipreq.webapp.base.data.EmailAddr
 
 object WebappConfig {
@@ -40,7 +40,7 @@ object WebappConfig {
     (subTitles :+ WebappConfig.appName).mkString(" | ")
 
   lazy val copyrightNotice: String = {
-    val year = Year.now()
+    val year = Year.now(ZoneOffset.UTC)
     s"© 2013-$year Bearded Logic. All rights reserved."
   }
 }
