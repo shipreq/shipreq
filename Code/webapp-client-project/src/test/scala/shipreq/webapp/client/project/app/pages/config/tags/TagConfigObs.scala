@@ -178,8 +178,9 @@ final class TagConfigObs($: DomZipperJs) {
     buttonDoms.map(Disabled when _.disabled)
 
   private def relTree(name: String): Option[RelTree] =
-    $.collect01(selEditorRelRow + " > div")
+    $.collect0n(selEditorRelRow + " > div")
       .filter(_(".header").domAsHtml.textContent.trim == name)
+      .collect01
       .zippers
       .map(new RelTree(_))
 
