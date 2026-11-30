@@ -56,13 +56,10 @@ import teststate.run.Report.AssertionSettings
 object TestState
  extends teststate.Exports
     with teststate.domzipper.sizzle.Exports
-    // with teststate.ExtCats
-    // with ExtCats
-    with teststate.ExtNyaya
-    with teststate.ExtScalaJsReact
+    // with teststate.CatsSupport
+    with teststate.NyayaSupport
+    with teststate.ScalaJsReactSupport
     with Debug.Implicits {
-
-  type Id[A] = A
 
   type Eq[A] = cats.Eq[A]
 

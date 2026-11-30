@@ -90,7 +90,7 @@ object LandingPageTest extends TestSuite {
     val t = new ForTestState
     import t.ajax
     ajax.addAutoResponse(PublicSpaProtocols.LandingPage.ajax)(_.onResponse(\/-(\/-(\/-(())))))
-    t(Page.Home)(h => plan.test(Observer.watch(new Obs(h, ajax))).stateless.withRef(ajax).run())
+    t(Page.Home)(h => plan.withObserver(*.observer.watch(new Obs(h, ajax))).withoutState.withRef(ajax).run())
   }
 
   override def tests = Tests {

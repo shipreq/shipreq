@@ -52,8 +52,8 @@ object ReauthenticationModalTest extends TestSuite {
       ReactTestUtils.withNewDocumentElement { root =>
         val m = Component(Props(server.proc, root)).renderIntoDOM(root)
         Plan.action(a2)
-          .test(observer)
-          .stateless
+          .withObserver(observer)
+          .withoutState
           .withRef(Ref(m.backend, server))
           .run()
           .assert()
@@ -95,8 +95,8 @@ object ReauthenticationModalTest extends TestSuite {
       }
     }
 
-    val observer: Observer[Ref, Obs, String] =
-      Observer { ref =>
+    val observer =
+      *.observer { ref =>
         val $: DomZipperJs =
           DomZipperJs(ref.backend.dom()).collect01(".modal").zippers.getOrElse {
             DomZipperJs(document.body)

@@ -69,7 +69,7 @@ object Register1Test extends TestSuite {
     val t = new PublicSpaTestUtil.ForTestState
     t.initData = t.initData.copy(publicRegistration = publicRegistration)
     import t.ajax
-    t(Page.Register1)(h => plan.test(Observer.watch(new Obs(h, ajax))).stateless.withRef(ajax).run())
+    t(Page.Register1)(h => plan.withObserver(*.observer.watch(new Obs(h, ajax))).withoutState.withRef(ajax).run())
   }
 
   def success: *.Actions = (

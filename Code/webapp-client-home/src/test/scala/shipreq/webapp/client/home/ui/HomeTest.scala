@@ -111,7 +111,7 @@ object HomeTest extends TestSuite {
       plan
         .addInvariants(invariants)
         .withInitialState(State("", CPState.Blank, ps.iterator.map(_.name).toVector, 0))
-        .test(Observer(new HomeObs(_, c.domZipper)))
+        .withObserver(*.observer(new HomeObs(_, c.domZipper)))
         .withRef(cp)
         .run()
     )

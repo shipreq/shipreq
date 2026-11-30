@@ -49,8 +49,8 @@ object FeedbackModalTest extends TestSuite {
       ReactTestUtils.withNewDocumentElement { root =>
         val m = Component(Props(server.proc, root)).renderIntoDOM(root)
         Plan.action(a2)
-          .test(observer)
-          .stateless
+          .withObserver(observer)
+          .withoutState
           .withRef(Ref(m.backend, server))
           .run()
           .assert()
@@ -92,8 +92,8 @@ object FeedbackModalTest extends TestSuite {
       }
     }
 
-    val observer: Observer[Ref, Obs, String] =
-      Observer { ref =>
+    val observer =
+      *.observer { ref =>
         def attempt(z: DomZipperJs) =
           z.collect0n(".modal").zippers.find(_.innerText contains "Feedback")
 

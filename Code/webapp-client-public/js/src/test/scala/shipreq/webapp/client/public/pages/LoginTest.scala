@@ -109,7 +109,7 @@ object LoginTest extends TestSuite {
     if (loggedInUser)
       t.initData = t.initData.copy(loggedInUser = Some(Username("dude")))
     import t.{ajax, location}
-    t(Page.Login)(h => plan.test(Observer.watch(new Obs(h, ajax, location))).stateless.withRef(ajax).run())
+    t(Page.Login)(h => plan.withObserver(*.observer.watch(new Obs(h, ajax, location))).withoutState.withRef(ajax).run())
   }
 
   // Can't test window.location.href because relative URLs are rejected by PhantomJS

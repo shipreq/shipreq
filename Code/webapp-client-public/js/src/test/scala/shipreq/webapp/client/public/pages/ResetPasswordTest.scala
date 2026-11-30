@@ -86,7 +86,7 @@ object ResetPasswordTest extends TestSuite {
   def test(plan: *.Plan): Unit = {
     val t = new PublicSpaTestUtil.ForTestState
     import t.ajax
-    t(page)(h => plan.test(Observer.watch(new Obs(h, ajax))).stateless.withRef(ajax).run())
+    t(page)(h => plan.withObserver(*.observer.watch(new Obs(h, ajax))).withoutState.withRef(ajax).run())
   }
 
   val page = Page.Token(Urls.PublicSpaRoute.ResetPassword, VerificationToken("abcd1234"))

@@ -350,7 +350,7 @@ object ProjectSpaTestDsl {
           TestClipboard.clear()
           val tester = new ComponentTester(spa.Component)(m)
           Plan(action, invariants)
-            .test(Observer(_.observe()))
+            .withObserver(*.observer(_.observe()))
             .withInitialState(init)
             .withRefByName(Ref(global, tester, confirmJs, promptJs, ww, loc))
             .run()
