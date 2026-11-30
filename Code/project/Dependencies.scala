@@ -244,7 +244,7 @@ object Dependencies {
 
   val scalajsBenchmark = jsOnly("com.github.japgolly.scalajs-benchmark" %% "benchmark"         % "0.10.0")
   val scalajsDom       = jsOnly("org.scala-js"                          %% "scalajs-dom"       % "2.8.1")
-  val scalajsJavaTime  = jsOnly("org.scala-js"                          %% "scalajs-java-time" % "1.0.0")
+  val scalajsJavaTime  = jsOnly("io.github.cquiroz"                     %% "scala-java-time"   % "2.11.0")
 
   // ===================================================================================================================
 
