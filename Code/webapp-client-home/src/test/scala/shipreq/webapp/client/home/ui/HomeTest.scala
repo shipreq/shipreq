@@ -29,7 +29,7 @@ final class HomeObs(cp: TestAjaxClient, $: DomZipperJs) {
 
     val input  = cont("input").domAsInput
     val button = cont("button", 1 of 2).domAsButton
-    val error  = cont.collect01(".ui.pointing.label").doms.map(_.textContent)
+    val error  = cont.collect01(".ui.pointing.label").mapDoms(_.textContent)
 
     val inputText      = input.value
     val inputDisabled  = input.disabled

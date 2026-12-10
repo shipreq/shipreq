@@ -40,7 +40,7 @@ object FieldConfigObs {
 
     val nameDom   = firstField.flatMap(_.collect01("input").domsAs[html.Input])
     val nameValue = nameDom.map(_.value)
-    val nameError = firstField.filter(_ => nameDom.isDefined).flatMap(_.children01("span").zippers.map(_.textContent.trim))
+    val nameError = firstField.filter(_ => nameDom.isDefined).flatMap(_.children01("span").map(_.textContent.trim))
 
     val dropdown = firstField.filter(_.exists(".menu")).map(new CommonObs.Dropdown(_))
 
@@ -62,7 +62,7 @@ object FieldConfigObs {
       fieldByLabel(label).flatMap(_.collect01("textarea").domsAs[html.TextArea])
 
     def fieldError(label: String): Option[String] =
-      fieldByLabel(label).flatMap(_.collect01("span").zippers.map(_.textContent.trim))
+      fieldByLabel(label).flatMap(_.collect01("span").map(_.textContent.trim))
 
     val descDom: Option[html.TextArea] = fieldTextareaDom(NumberFieldEditor.FieldNameDesc)
     val descValue: Option[String] = descDom.map(_.value)
@@ -102,13 +102,13 @@ object FieldConfigObs {
     private val defaultCont = defaultContOpt.getOrElse(rule)
 
     val reqTypesDom       = reqTypes.collect01("input").domsAs[html.Input]
-    val reqTypesError     = reqTypes.collect01(s"[${Input.errorAttr.attrName}]").zippers.map(_.textContent.trim)
-    val deadReqTypes      = reqTypes.collect01(selRulesDeadReqTypes).zippers.map(_.textContent.trim)
+    val reqTypesError     = reqTypes.collect01(s"[${Input.errorAttr.attrName}]").map(_.textContent.trim)
+    val deadReqTypes      = reqTypes.collect01(selRulesDeadReqTypes).map(_.textContent.trim)
     val res               = new CommonObs.Dropdown(rule(".ui.dropdown.selection:first-child"))
     val default           = defaultCont.collect01(".ui.dropdown.selection:not(:first-child)").map(new CommonObs.Dropdown(_))
     val defaultInputDom   = defaultCont.collect01(".ui.input input").domsAs[html.Input]
     val defaultInputValue = defaultInputDom.map(_.value)
-    val defaultInputError = defaultCont.collect01(s".ui.input div, $selARTError").zippers.map(_.textContent.trim)
+    val defaultInputError = defaultCont.collect01(s".ui.input div, $selARTError").map(_.textContent.trim)
     val dead              = button.collect01("button").isEmpty
 
     val reqTypesDesc: String =

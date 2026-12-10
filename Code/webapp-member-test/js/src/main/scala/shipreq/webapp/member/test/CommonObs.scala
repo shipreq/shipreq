@@ -90,7 +90,7 @@ object CommonObs {
 
     val text = dom.children(0).textContent
 
-    val selected = $$.collect01(".text").zippers.map(_.textContent.trim)
+    val selected = $$.collect01(".text").map(_.textContent.trim)
 
     val items = $$.collect0n(".menu .item").map(new DropdownItem(_))
 
@@ -177,7 +177,7 @@ object CommonObs {
     final def editing                    = editor.isDefined
     final val editorValue                = editor.map(editableDomValue)
     final val editorValidity             = Invalid when $.exists(Selectors.editorInvalid)
-    final val editorError                = $.collect01(Selectors.editorInvalid).zippers.map(_.textContent.trim)
+    final val editorError                = $.collect01(Selectors.editorInvalid).map(_.textContent.trim)
     final val fullscreenButton           = $.collect01("i.icon.maximize").domsAsHtml
     final val hasEnabledFullscreenButton = fullscreenButton.isDefined
     final val isFullscreen               = $.exists(Selectors.fullscreen)

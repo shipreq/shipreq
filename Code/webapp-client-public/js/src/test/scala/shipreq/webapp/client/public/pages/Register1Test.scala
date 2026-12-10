@@ -20,7 +20,7 @@ object Register1Tester {
     val reqsSent = ajax.reqs
 
     val form: Option[FormObs] =
-      $.collect01(".ui.form").doms.map(_ => new FormObs($))
+      $.collect01(".ui.form").mapDoms(_ => new FormObs($))
 
     val message: Option[String] =
       $.collect01(".ui.message .header").innerTexts

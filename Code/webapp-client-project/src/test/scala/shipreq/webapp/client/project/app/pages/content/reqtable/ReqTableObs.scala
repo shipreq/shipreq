@@ -86,7 +86,7 @@ final class ReqTableObs($: DomZipperJs, val global: TestGlobal.Obs, val confirmJ
 
   object newForm {
     val button = new CommonObs.DropdownButton($(Style.reqtable.page.viewCtrls.selector, 1 of 2).child(".ui.labeled.button"))
-    val form = $.collect01(Style.reqtable.creation.formOuter.selector).zippers.map(new NewForm(_))
+    val form = $.collect01(Style.reqtable.creation.formOuter.selector).map(new NewForm(_))
   }
 
   object columnSelector {

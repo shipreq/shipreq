@@ -46,7 +46,7 @@ object TagConfigObs {
 
     private def innerTextWithoutUsage($$: DomZipperJs): String = {
       val t = $$.textContent.trim
-      $$.collect01(selUsage).zippers.map(_.textContent.trim) match {
+      $$.collect01(selUsage).map(_.textContent.trim) match {
         case Some(u) if t.endsWith(u) => t.dropRight(u.length).trim
         case _                        => t
       }
@@ -82,7 +82,7 @@ object TagConfigObs {
 
   final class RelTree($: DomZipperJs) {
     val items: Vector[RelTreeItem] =
-      $.collect01("ol").zippers.map(_.collect0n("li").map(new RelTreeItem(_))).getOrElse(Vector.empty)
+      $.collect01("ol").map(_.collect0n("li").map(new RelTreeItem(_))).getOrElse(Vector.empty)
 
     def text =
       items.iterator.map(_.text).mkString("\n")
@@ -118,8 +118,8 @@ object TagConfigObs {
     val items      = $(".ui.dropdown").collect1n(".item").domsAsHtml
     val inputDom   = $("input").domAsInput
     val inputValue = inputDom.value
-    val dead       = $.collect01(selARTDead).zippers.map(_.textContent.trim)
-    val error      = $.collect01(selARTError).zippers.map(_.textContent.trim)
+    val dead       = $.collect01(selARTDead).map(_.textContent.trim)
+    val error      = $.collect01(selARTError).map(_.textContent.trim)
   }
 }
 
