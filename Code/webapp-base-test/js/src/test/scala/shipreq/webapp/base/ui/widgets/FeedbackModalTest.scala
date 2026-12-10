@@ -63,7 +63,7 @@ object FeedbackModalTest extends TestSuite {
       import Obs._
 
       private val feedback = $("textarea")
-      def feedbackDom()   = feedback.domAs[html.TextArea]
+      def feedbackDom()   = feedback.domAsTextArea
       val feedbackValue   = feedback.value
       val feedbackEnabled = !feedbackDom().readOnly
 
@@ -85,7 +85,7 @@ object FeedbackModalTest extends TestSuite {
 
     object Obs {
       final class Button($: DomZipperJs) {
-        val dom      = $.domAs[html.Button]
+        val dom      = $.domAsButton
         val disabled = dom.disabled
         def enabled  = !disabled
         def click()  = Simulate.click(dom)

@@ -49,14 +49,14 @@ object Buttons {
     var bs = Buttons.none: Buttons[html.Button]
     for (b <- $.collect0n("button").zippers) {
       b.innerText.trim match {
-        case "Update" | "Create"  => bs = bs.copy(save    = Some(b.domAs[html.Button]))
-        case "Cancel"             => bs = bs.copy(cancel  = Some(b.domAs[html.Button]))
-        case "Close"              => bs = bs.copy(close   = Some(b.domAs[html.Button]))
-        case "Delete"             => bs = bs.copy(delete  = Some(b.domAs[html.Button]))
-        case "Permanently Delete" => bs = bs.copy(hardDel = Some(b.domAs[html.Button]))
-        case "Restore"            => bs = bs.copy(restore = Some(b.domAs[html.Button]))
-        case "Add"                => bs = bs.copy(add     = Some(b.domAs[html.Button]))
-        case "Remove"             => bs = bs.copy(remove  = Some(b.domAs[html.Button]))
+        case "Update" | "Create"  => bs = bs.copy(save    = Some(b.domAsButton))
+        case "Cancel"             => bs = bs.copy(cancel  = Some(b.domAsButton))
+        case "Close"              => bs = bs.copy(close   = Some(b.domAsButton))
+        case "Delete"             => bs = bs.copy(delete  = Some(b.domAsButton))
+        case "Permanently Delete" => bs = bs.copy(hardDel = Some(b.domAsButton))
+        case "Restore"            => bs = bs.copy(restore = Some(b.domAsButton))
+        case "Add"                => bs = bs.copy(add     = Some(b.domAsButton))
+        case "Remove"             => bs = bs.copy(remove  = Some(b.domAsButton))
       }
     }
     bs

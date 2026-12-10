@@ -14,11 +14,11 @@ object DeletionFormObs {
 class DeletionFormObs($: DomZipperJs) {
 
   val reasonEditor: html.TextArea =
-    $("textarea").domAs[html.TextArea]
+    $("textarea").domAsTextArea
 
   val deleteButton: html.Button =
-    $("button:contains(Delete)").domAs[html.Button]
+    $("button:contains(Delete)").domAsButton
 
   val cancelButton: html.Button =
-    $("button:contains(Cancel)").domAs[html.Button]
+    $("button:contains(Cancel)").domAsButton
 }

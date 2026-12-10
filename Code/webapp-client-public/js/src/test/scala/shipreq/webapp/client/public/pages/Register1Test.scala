@@ -27,10 +27,10 @@ object Register1Tester {
   }
 
   final class FormObs($: DomZipperJs) {
-    val emailInput   : html.Input  = $("input[type=email]").domAs[html.Input]
+    val emailInput   : html.Input  = $("input[type=email]").domAsInput
     val emailValue   : String      = emailInput.value
     val emailEnabled : Enabled     = Disabled.when(emailInput.disabled || semanticUiDisabled(emailInput))
-    val submit       : html.Button = $("button").domAs[html.Button]
+    val submit       : html.Button = $("button").domAsButton
     val submitEnabled: Enabled     = Disabled.when(submit.disabled)
   }
 

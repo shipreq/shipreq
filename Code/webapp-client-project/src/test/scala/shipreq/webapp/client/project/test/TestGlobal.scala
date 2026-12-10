@@ -409,6 +409,6 @@ object TestGlobal {
       assertFocusBy(f.field + " editor", f.editorDom.run(_).orNull)
 
     def assertLastRequestMsg(msg: Any) =
-      lastRequestMsg.assert(Some(msg))(Equal.by_==, implicitly)
+      lastRequestMsg.assert(Some(msg))(Equal.by_==, implicitly, implicitly)
   }
 }

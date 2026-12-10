@@ -93,7 +93,7 @@ final class ReqTableObs($: DomZipperJs, val global: TestGlobal.Obs, val confirmJ
     val root = $(".ui.popup:has(.ui.checkbox)")
 
     case class ColumnDom(outer: DomZipperJs) {
-      val checkbox: html.Input = outer("input").domAs[html.Input]
+      val checkbox: html.Input = outer("input").domAsInput
       val on      : On         = On when checkbox.checked
       val name    : String     = outer("label").innerText
     }
@@ -263,10 +263,10 @@ final class ReqTableObs($: DomZipperJs, val global: TestGlobal.Obs, val confirmJ
       CellLoc(row = rowIndexByPubid(pubid), columnIndex(col))
 
     def rowSelectionInput(row: Int): html.Input =
-      cellZipper(row, 0)("input[type=checkbox]").domAs[html.Input]
+      cellZipper(row, 0)("input[type=checkbox]").domAsInput
 
     lazy val allRowSelectionInput: html.Input =
-      columnDoms(0).zipper("input[type=checkbox]").domAs[html.Input]
+      columnDoms(0).zipper("input[type=checkbox]").domAsInput
 
     lazy val entireContent =
       tbody.collect0n(">tr").zippers.iterator

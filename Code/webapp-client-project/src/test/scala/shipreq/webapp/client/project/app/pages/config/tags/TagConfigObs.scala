@@ -45,8 +45,8 @@ object TagConfigObs {
         $(">div").domAsHtml
 
     private def innerTextWithoutUsage($$: DomZipperJs): String = {
-      val t = $$.domAsHtml.textContent.trim
-      $$.collect01(selUsage).zippers.map(_.domAsHtml.textContent.trim) match {
+      val t = $$.textContent.trim
+      $$.collect01(selUsage).zippers.map(_.textContent.trim) match {
         case Some(u) if t.endsWith(u) => t.dropRight(u.length).trim
         case _                        => t
       }
@@ -96,7 +96,7 @@ object TagConfigObs {
   }
 
   final class RelTreeItem($: DomZipperJs) {
-    val title = $("span").domAsHtml.textContent
+    val title = $("span").textContent
 
     val text = {
       val dead      = $.exists(".ui.label.grey") || $.exists(selDeadGroup)
@@ -110,16 +110,16 @@ object TagConfigObs {
 
   final class RelTreeAddItem($: DomZipperJs) {
     val dom = $.domAsHtml
-    val title = $.domAsHtml.textContent.trim
+    val title = $.textContent.trim
   }
 
   final class ApplicableReqTypeEditor($: DomZipperJs) {
-    val selected   = $(".ui.dropdown")(".text").domAsHtml.textContent
+    val selected   = $(".ui.dropdown")(".text").textContent
     val items      = $(".ui.dropdown").collect1n(".item").domsAsHtml
-    val inputDom   = $("input").domAs[html.Input]
+    val inputDom   = $("input").domAsInput
     val inputValue = inputDom.value
-    val dead       = $.collect01(selARTDead).zippers.map(_.domAsHtml.textContent.trim)
-    val error      = $.collect01(selARTError).zippers.map(_.domAsHtml.textContent.trim)
+    val dead       = $.collect01(selARTDead).zippers.map(_.textContent.trim)
+    val error      = $.collect01(selARTError).zippers.map(_.textContent.trim)
   }
 }
 
@@ -154,7 +154,7 @@ final class TagConfigObs($: DomZipperJs) {
     Option.when(isEditorOpen)(
       new CommonObs.Input(
         right(".ui.form")
-          .collect1n(".field").filter(_.children01("label").zippers.exists(_.domAsHtml.textContent.trim == "Name"))
+          .collect1n(".field").filter(_.children01("label").zippers.exists(_.textContent.trim == "Name"))
           .singleton("input")))
 
   val buttonDoms: Buttons[html.Button] =
@@ -162,12 +162,12 @@ final class TagConfigObs($: DomZipperJs) {
       val $$ = right(selEditorButtons)
       var bs = Buttons.none: Buttons[html.Button]
       for (b <- $$.collect0n("button").zippers) {
-        b.domAsHtml.textContent.trim match {
-          case "Update" | "Create" => bs = bs.copy(save    = Some(b.domAs[html.Button]))
-          case "Cancel"            => bs = bs.copy(cancel  = Some(b.domAs[html.Button]))
-          case "Close"             => bs = bs.copy(close   = Some(b.domAs[html.Button]))
-          case "Delete"            => bs = bs.copy(delete  = Some(b.domAs[html.Button]))
-          case "Restore"           => bs = bs.copy(restore = Some(b.domAs[html.Button]))
+        b.textContent.trim match {
+          case "Update" | "Create" => bs = bs.copy(save    = Some(b.domAsButton))
+          case "Cancel"            => bs = bs.copy(cancel  = Some(b.domAsButton))
+          case "Close"             => bs = bs.copy(close   = Some(b.domAsButton))
+          case "Delete"            => bs = bs.copy(delete  = Some(b.domAsButton))
+          case "Restore"           => bs = bs.copy(restore = Some(b.domAsButton))
         }
       }
       bs
@@ -179,7 +179,7 @@ final class TagConfigObs($: DomZipperJs) {
 
   private def relTree(name: String): Option[RelTree] =
     $.collect0n(selEditorRelRow + " > div")
-      .filter(_(".header").domAsHtml.textContent.trim == name)
+      .filter(_(".header").textContent.trim == name)
       .collect01
       .zippers
       .map(new RelTree(_))
@@ -189,7 +189,7 @@ final class TagConfigObs($: DomZipperJs) {
 
   val applicableReqTypes: Option[ApplicableReqTypeEditor] =
     $.collect0n(".field")
-      .filter(_.collect0n("label").zippers.exists(_.domAsHtml.textContent.trim == "Applicable Req Types"))
+      .filter(_.collect0n("label").zippers.exists(_.textContent.trim == "Applicable Req Types"))
       .zippers
       .headOption
       .map(new ApplicableReqTypeEditor(_))

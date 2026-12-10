@@ -14,8 +14,8 @@ object RestorationFormObs {
 class RestorationFormObs($: DomZipperJs) {
 
   val restoreButton: html.Button =
-    $("button:contains(Restore)").domAs[html.Button]
+    $("button:contains(Restore)").domAsButton
 
   val cancelButton: html.Button =
-    $("button:contains(Cancel)").domAs[html.Button]
+    $("button:contains(Cancel)").domAsButton
 }

@@ -37,7 +37,7 @@ object Register2Tester {
     val password2    : TextFieldObs     = new TextFieldObs(field(4))
     val newsletter   : CheckboxFieldObs = new CheckboxFieldObs(field(5))
     val tos          : CheckboxFieldObs = new CheckboxFieldObs(field(6))
-    val submit       : html.Button      = $("button").domAs[html.Button]
+    val submit       : html.Button      = $("button").domAsButton
     val submitEnabled: Enabled          = Disabled.when(submit.disabled)
 
     val textFields     = name :: username :: password1 :: password2 :: Nil

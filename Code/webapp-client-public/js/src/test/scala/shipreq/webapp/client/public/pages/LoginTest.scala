@@ -31,13 +31,13 @@ object LoginTester {
   }
 
   final class FormObs($: DomZipperJs) {
-    val usernameInput    = $("input[type=text]").domAs[html.Input]
-    val passwordInput    = $("input[type=password]").domAs[html.Input]
-    val rememberMeInput  = $("input[type=checkbox]").domAs[html.Input]
+    val usernameInput    = $("input[type=text]").domAsInput
+    val passwordInput    = $("input[type=password]").domAsInput
+    val rememberMeInput  = $("input[type=checkbox]").domAsInput
     val username         = usernameInput.value
     val password         = passwordInput.value
     val rememberMe       = On when rememberMeInput.checked
-    val login            = $("button").domAs[html.Button]
+    val login            = $("button").domAsButton
     val loginEnabled     = Disabled.when(login.disabled || semanticUiDisabled(login))
     val error            = $.collect01(".ui.message.error").zippers
     val errorTitle       = error.map(_(".header").innerText)

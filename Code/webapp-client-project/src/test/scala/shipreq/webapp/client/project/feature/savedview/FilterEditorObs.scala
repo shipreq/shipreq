@@ -7,7 +7,7 @@ import shipreq.webapp.base.test.TestState._
 final class FilterEditorObs(inputZipper: DomZipperJs) {
 
   val input: html.Input =
-    inputZipper.domAs[html.Input]
+    inputZipper.domAsInput
 
   val value: String =
     input.value

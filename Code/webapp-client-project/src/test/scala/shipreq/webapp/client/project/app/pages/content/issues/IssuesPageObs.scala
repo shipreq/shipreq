@@ -36,8 +36,8 @@ object IssuesPageObs {
   }
 
   final class Action($: DomZipperJs) {
-    val label = $.domAsHtml.textContent
-    val dom   = $.prepare(_.domAs[html.Button])
+    val label = $.textContent
+    val dom   = $.prepare(_.domAsButton)
   }
 }
 
@@ -91,7 +91,7 @@ final class IssuesPageObs($: DomZipperJs, val global: TestGlobal.Obs) {
     private val root = $(Style.issues.pageRow2.selector).child("div", 2 of 2)
 
     private val f = root("input:text")
-    val dom   = f.prepare(_.domAs[html.Input])
+    val dom   = f.prepare(_.domAsInput)
     val value = f.value
   }
 
@@ -101,7 +101,7 @@ final class IssuesPageObs($: DomZipperJs, val global: TestGlobal.Obs) {
   final class NewForm {
     private val root = $(Style.issues.newIssueCont.selector)
 
-    val button = root("button").prepare(_.domAs[html.Button])
+    val button = root("button").prepare(_.domAsButton)
 
     val editor = new OptionalEditorObs(root)
   }
@@ -112,7 +112,7 @@ final class IssuesPageObs($: DomZipperJs, val global: TestGlobal.Obs) {
   final class Summary {
     private val root = $(Style.issues.pageRow1.selector).child("div", 2 of 2)
 
-    val text = root.domAsHtml.textContent
+    val text = root.textContent
 
     val totalIssues: Option[Int] =
       text match {

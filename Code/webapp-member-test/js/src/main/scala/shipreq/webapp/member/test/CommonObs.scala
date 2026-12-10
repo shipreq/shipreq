@@ -23,7 +23,7 @@ object CommonObs {
   // ===================================================================================================================
 
   final class Input($: DomZipperJs) {
-    val dom = $.domAs[html.Input]
+    val dom = $.domAsInput
     val value = dom.value
     def setValue(v: String) = SimEvent.Change(v).simulate(dom)
     def setValueDirect(v: String): Unit = dom.value = v
@@ -32,7 +32,7 @@ object CommonObs {
   // ===================================================================================================================
 
   final class TextArea($: DomZipperJs) {
-    val dom = $.domAs[html.TextArea]
+    val dom = $.domAsTextArea
     val value = dom.value
     def setValue(v: String) = SimEvent.Change(v).simulate(dom)
   }
@@ -48,7 +48,7 @@ object CommonObs {
   // ===================================================================================================================
 
   final class SemanticUiButton($: DomZipperJs) {
-    val dom        = $.domAs[html.Button]
+    val dom        = $.domAsButton
     val isLoading  = dom.classList.contains("loading")
     val isDisabled = dom.classList.contains("disabled") || dom.hasAttribute("disabled")
     def click()    = Simulate.click(dom)
@@ -84,13 +84,13 @@ object CommonObs {
 
     val dom = $$.domAsHtml
 
-    val hasError = $.domAsHtml.classList.contains("error")
+    val hasError = $.classes.contains("error")
 
-    val isDisabled = $$.domAsHtml.classList.contains("disabled")
+    val isDisabled = $$.classes.contains("disabled")
 
     val text = dom.children(0).textContent
 
-    val selected = $$.collect01(".text").zippers.map(_.domAsHtml.textContent.trim)
+    val selected = $$.collect01(".text").zippers.map(_.textContent.trim)
 
     val items = $$.collect0n(".menu .item").map(new DropdownItem(_))
 
@@ -158,10 +158,10 @@ object CommonObs {
   // ===================================================================================================================
 
   final class Message($: DomZipperJs) {
-    val header = $.collect01(".header").zippers.fold("")(_.domAsHtml.textContent.trim)
+    val header = $.collect01(".header").zippers.fold("")(_.textContent.trim)
 
     lazy val body = {
-      var t = $(".content").domAsHtml.textContent
+      var t = $(".content").textContent
       if (t.startsWith(header))
         t = t.drop(header.length)
       t.trim
@@ -172,12 +172,12 @@ object CommonObs {
 
   class Editor(val $: DomZipperJs) {
     final val dom                        = $.domAsHtml
-    final val text                       = $.domAsHtml.textContent
+    final val text                       = $.textContent
     final val editor                     = $.editables01.domsAsHtml
     final def editing                    = editor.isDefined
     final val editorValue                = editor.map(editableDomValue)
     final val editorValidity             = Invalid when $.exists(Selectors.editorInvalid)
-    final val editorError                = $.collect01(Selectors.editorInvalid).zippers.map(_.domAsHtml.textContent.trim)
+    final val editorError                = $.collect01(Selectors.editorInvalid).zippers.map(_.textContent.trim)
     final val fullscreenButton           = $.collect01("i.icon.maximize").domsAsHtml
     final val hasEnabledFullscreenButton = fullscreenButton.isDefined
     final val isFullscreen               = $.exists(Selectors.fullscreen)

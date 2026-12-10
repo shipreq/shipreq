@@ -29,8 +29,8 @@ object FieldConfigObs {
 
   final class FieldListRow($: DomZipperJs) {
     val rowDom = $.domAsHtml
-    val name   = $.child("td", 2 of 5).domAsHtml.textContent
-    val detail = $.child("td", 4 of 5).domAsHtml.textContent
+    val name   = $.child("td", 2 of 5).textContent
+    val detail = $.child("td", 4 of 5).textContent
   }
 
   final class Editor($: DomZipperJs) {
@@ -40,7 +40,7 @@ object FieldConfigObs {
 
     val nameDom   = firstField.flatMap(_.collect01("input").domsAs[html.Input])
     val nameValue = nameDom.map(_.value)
-    val nameError = firstField.filter(_ => nameDom.isDefined).flatMap(_.children01("span").zippers.map(_.domAsHtml.textContent.trim))
+    val nameError = firstField.filter(_ => nameDom.isDefined).flatMap(_.children01("span").zippers.map(_.textContent.trim))
 
     val dropdown = firstField.filter(_.exists(".menu")).map(new CommonObs.Dropdown(_))
 
@@ -51,7 +51,7 @@ object FieldConfigObs {
 
     private def fieldByLabel(label: String): Option[DomZipperJs] =
       $.collect0n(".field")
-        .filter(_.collect0n("label").zippers.exists(_.domAsHtml.textContent.trim ==* label))
+        .filter(_.collect0n("label").zippers.exists(_.textContent.trim ==* label))
         .zippers
         .headOption
 
@@ -62,7 +62,7 @@ object FieldConfigObs {
       fieldByLabel(label).flatMap(_.collect01("textarea").domsAs[html.TextArea])
 
     def fieldError(label: String): Option[String] =
-      fieldByLabel(label).flatMap(_.collect01("span").zippers.map(_.domAsHtml.textContent.trim))
+      fieldByLabel(label).flatMap(_.collect01("span").zippers.map(_.textContent.trim))
 
     val descDom: Option[html.TextArea] = fieldTextareaDom(NumberFieldEditor.FieldNameDesc)
     val descValue: Option[String] = descDom.map(_.value)
@@ -87,7 +87,7 @@ object FieldConfigObs {
       var acc = Vector.empty[RuleRowObs]
       while (it.hasNext) {
         val trZipper      = it.next()
-        val nextIsDefault = trZipper.domAsHtml.classList.contains(ReqTypeRulesEditor.ClsNextIsDefault)
+        val nextIsDefault = trZipper.classes.contains(ReqTypeRulesEditor.ClsNextIsDefault)
         val defaultCont   = Option.when(nextIsDefault)(it.next().child("td", 1 of 2))
         acc :+= new RuleRowObs(trZipper, defaultCont)
       }
@@ -102,19 +102,19 @@ object FieldConfigObs {
     private val defaultCont = defaultContOpt.getOrElse(rule)
 
     val reqTypesDom       = reqTypes.collect01("input").domsAs[html.Input]
-    val reqTypesError     = reqTypes.collect01(s"[${Input.errorAttr.attrName}]").zippers.map(_.domAsHtml.textContent.trim)
-    val deadReqTypes      = reqTypes.collect01(selRulesDeadReqTypes).zippers.map(_.domAsHtml.textContent.trim)
+    val reqTypesError     = reqTypes.collect01(s"[${Input.errorAttr.attrName}]").zippers.map(_.textContent.trim)
+    val deadReqTypes      = reqTypes.collect01(selRulesDeadReqTypes).zippers.map(_.textContent.trim)
     val res               = new CommonObs.Dropdown(rule(".ui.dropdown.selection:first-child"))
     val default           = defaultCont.collect01(".ui.dropdown.selection:not(:first-child)").map(new CommonObs.Dropdown(_))
     val defaultInputDom   = defaultCont.collect01(".ui.input input").domsAs[html.Input]
     val defaultInputValue = defaultInputDom.map(_.value)
-    val defaultInputError = defaultCont.collect01(s".ui.input div, $selARTError").zippers.map(_.domAsHtml.textContent.trim)
+    val defaultInputError = defaultCont.collect01(s".ui.input div, $selARTError").zippers.map(_.textContent.trim)
     val dead              = button.collect01("button").isEmpty
 
     val reqTypesDesc: String =
       reqTypesDom match {
         case Some(r) if !dead => r.value
-        case _                => reqTypes.domAsHtml.textContent.replace("Dead req types:", "").trim
+        case _                => reqTypes.textContent.replace("Dead req types:", "").trim
       }
 
     val desc = RuleRow(

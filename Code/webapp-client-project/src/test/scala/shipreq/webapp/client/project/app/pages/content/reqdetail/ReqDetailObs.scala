@@ -67,7 +67,7 @@ final class ReqDetailObs($: DomZipperJs, val nav: NavObs, val global: TestGlobal
 
     val title = CommonObs.Editor(headerRow(">*", 2 of 3))
 
-    val filterDeadButton = headerRow(">*", 3 of 3)("button").domAs[html.Button]
+    val filterDeadButton = headerRow(">*", 3 of 3)("button").domAsButton
 
     val filterDead = ShowDead when filterDeadButton.className.contains("red")
 

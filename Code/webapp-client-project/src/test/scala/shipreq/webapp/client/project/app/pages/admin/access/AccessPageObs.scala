@@ -1,6 +1,5 @@
 package shipreq.webapp.client.project.app.pages.admin.access
 
-import org.scalajs.dom.html
 import shipreq.base.util.Enabled
 import shipreq.webapp.base.data.ProjectRole
 import shipreq.webapp.base.test.TestState._
@@ -13,7 +12,7 @@ object AccessPageObs {
     ProjectRole.values.find(_.label ==* role).getOrElse(sys.error(s"Unknown role '$role'"))
 
   final class ExistingUserRowObs($: DomZipperJs) {
-    val name               = $("td", 1 of 4).domAsHtml.textContent.trim
+    val name               = $("td", 1 of 4).textContent.trim
     val dropdown           = new CommonObs.Dropdown($("td", 2 of 4))
     val dropdownEnabled    = Enabled.unless(dropdown.isDisabled)
     val selectedRole       = parseRole(dropdown.selected.get)
@@ -68,13 +67,13 @@ final class AccessPageObs($: DomZipperJs, val global: TestGlobal.Obs, val confir
   lazy val newUserDropdown        = new CommonObs.Dropdown(newUserSegment(".ui.dropdown"))
   lazy val newUserDropdownEnabled = Enabled.unless(newUserDropdown.isDisabled)
   lazy val addButtonZipper        = newUserSegment("button")
-  lazy val addButton              = addButtonZipper.domAs[html.Button]
+  lazy val addButton              = addButtonZipper.domAsButton
   lazy val addButtonStatus        = ButtonStatus(addButtonZipper).get
 
   private lazy val existingUserSegment = $.child(".segment", 2 of 3)
   lazy val existingUserRows = existingUserSegment.collect1n("tr").map(new ExistingUserRowObs(_))
 
   private lazy val leaveProjectSegment = $.child(".segment", 3 of 3)
-  lazy val leaveProjectButton          = leaveProjectSegment("button").domAs[html.Button]
+  lazy val leaveProjectButton          = leaveProjectSegment("button").domAsButton
   lazy val leaveProjectButtonLoading   = leaveProjectButton.classList.contains("loading")
 }

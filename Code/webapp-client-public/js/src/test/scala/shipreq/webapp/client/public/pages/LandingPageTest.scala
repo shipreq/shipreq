@@ -27,7 +27,7 @@ object LandingPageTester {
     val email = textField(2)
 
     val submitField                = field(5)
-    val submit       : html.Button = form("button").domAs[html.Button]
+    val submit       : html.Button = form("button").domAsButton
     val submitEnabled: Enabled     = Disabled.when(submit.disabled || semanticUiDisabled(submitField.domAsHtml))
   }
 

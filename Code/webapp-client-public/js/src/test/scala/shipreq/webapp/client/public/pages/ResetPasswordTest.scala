@@ -1,7 +1,6 @@
 package shipreq.webapp.client.public.pages
 
 import japgolly.scalajs.react.test._
-import org.scalajs.dom.html
 import shipreq.base.util._
 import shipreq.webapp.base.config.Urls
 import shipreq.webapp.base.data._
@@ -31,7 +30,7 @@ object ResetPasswordTester {
   final class FormObs($: DomZipperJs) {
     val password1     = new PublicSpaTestUtil.TextFieldObs($(".field", 1 of 2))
     val password2     = new PublicSpaTestUtil.TextFieldObs($(".field", 2 of 2))
-    val submit        = $("button").domAs[html.Button]
+    val submit        = $("button").domAsButton
     val submitEnabled = Disabled.when(submit.disabled)
   }
 

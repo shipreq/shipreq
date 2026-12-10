@@ -9,7 +9,7 @@ import shipreq.webapp.member.project.data.{FilterDead, ShowDead}
 final class FilterDeadButtonObs($: DomZipperJs) {
 
   val button: html.Button =
-    $("button").domAs[html.Button]
+    $("button").domAsButton
 
   val value: FilterDead =
     ShowDead when button.classList.contains("red")

@@ -43,16 +43,16 @@ object PublicSpaTestUtil {
   abstract class InputFieldObs($: DomZipperJs, val input: html.Input) {
     val failure : Option[String] = $.collect01(">div:not(.ui),>span").innerTexts
     val enabled : Enabled        = Disabled.when(input.disabled || semanticUiDisabled($.domAsHtml))
-    val validity: Validity       = Invalid when $.domAsHtml.classList.contains("error")
+    val validity: Validity       = Invalid when $.classes.contains("error")
   }
 
   class TextFieldObs($: DomZipperJs) extends InputFieldObs($,
-    $("input[type=text],input[type=email],input[type=password],textarea").domAs[html.Input]) {
+    $("input[type=text],input[type=email],input[type=password],textarea").domAsInput) {
     val value: String = input.value
   }
 
   class CheckboxFieldObs($: DomZipperJs) extends InputFieldObs($,
-    $("input[type=checkbox]").domAs[html.Input]) {
+    $("input[type=checkbox]").domAsInput) {
     val checked: Boolean = input.checked
   }
 

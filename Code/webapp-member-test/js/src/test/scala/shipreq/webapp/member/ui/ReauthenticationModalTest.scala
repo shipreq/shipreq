@@ -66,7 +66,7 @@ object ReauthenticationModalTest extends TestSuite {
       import Obs._
 
       private val password = $("input[type=password]")
-      def passwordDom()  = password.domAs[html.Input]
+      def passwordDom()  = password.domAsInput
       val passwordValue  = password.value
       val passwordEnabled = !passwordDom().readOnly
 
@@ -88,7 +88,7 @@ object ReauthenticationModalTest extends TestSuite {
 
     object Obs {
       final class Button($: DomZipperJs) {
-        val dom      = $.domAs[html.Button]
+        val dom      = $.domAsButton
         val disabled = dom.disabled
         def enabled  = !disabled
         def click()  = Simulate.click(dom)

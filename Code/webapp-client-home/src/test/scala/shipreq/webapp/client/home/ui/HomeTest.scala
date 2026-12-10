@@ -4,7 +4,6 @@ import japgolly.scalajs.react.test._
 import java.time.Instant
 import java.time.temporal.ChronoUnit._
 import monocle.macros.Lenses
-import org.scalajs.dom.html
 import shipreq.webapp.base.config.AssetManifest
 import shipreq.webapp.base.data._
 import shipreq.webapp.base.test.TestAjaxClient
@@ -28,8 +27,8 @@ final class HomeObs(cp: TestAjaxClient, $: DomZipperJs) {
   object createProject {
     private val cont = $("." + Styles.createProjectCont.className.value)
 
-    val input  = cont("input").domAs[html.Input]
-    val button = cont("button", 1 of 2).domAs[html.Button]
+    val input  = cont("input").domAsInput
+    val button = cont("button", 1 of 2).domAsButton
     val error  = cont.collect01(".ui.pointing.label").doms.map(_.textContent)
 
     val inputText      = input.value
