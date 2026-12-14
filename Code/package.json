@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "source-map-support": "^0.5.21"
   }
 }
